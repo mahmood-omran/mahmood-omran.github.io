@@ -1,438 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Omran — Index</title>
+<meta name="description" content="Mahmoud Omran, first-year AI &amp; Data Science student at SUTech Elsewedy University. Machine learning on real data, ESP32 hardware, and small Python web apps.">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="theme-color" content="#f4f1ea">
 
-  <!-- ============================================================
-       EDIT ME: page title and description (shown in Google + browser tab)
-       ============================================================ -->
-  <title>Mahmoud Omran | AI &amp; Data Science Student</title>
-  <meta name="description" content="Mahmoud Omran - AI and Data Science student at SUTech Elsewedy University. Machine learning, ESP32 hardware and small web apps, built and documented in public." />
-  <meta name="author" content="Mahmoud Omran" />
+<!-- =====================================================================
+     VERSION B — "Index" (light, technical, spec-sheet)
+     ---------------------------------------------------------------------
+     HOW TO EDIT
+     - All the text is in the <body>, between the comment markers.
+       Change the words, save, done.
+     - Colours: the :root block below. --acc is the single accent colour.
+     - To add a project, copy one whole <li class="row"> ... </li> block
+       in the Work section and edit it.
+     ===================================================================== -->
 
-  <!-- Open Graph: how the link looks when shared on WhatsApp / LinkedIn -->
-  <meta property="og:title" content="Mahmoud Omran | AI &amp; Data Science Student" />
-  <meta property="og:description" content="I learn by building: machine learning on real data, ESP32 hardware, and small web apps." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mahmood-omran.github.io/" />
+<style>
+:root{
+  --paper:#f4f1ea;
+  --paper-2:#efebe1;
+  --ink:#12100e;
+  --muted:#6b645a;
+  --rule:#d5cec0;
+  --rule-dark:#b9b0a0;
+  --acc:#ff3b00;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --pad:clamp(18px,5vw,56px);
+}
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231f6feb'/><text x='50' y='68' font-size='52' font-family='system-ui,sans-serif' font-weight='700' fill='white' text-anchor='middle'>M</text></svg>" />
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:99}
 
-  <link rel="stylesheet" href="style.css" />
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:40;background:rgba(244,241,234,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.bar .id{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.bar .id b{font-weight:600}
+.bar nav{display:flex;align-items:center;gap:0}
+.bar nav a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);padding:6px 0 6px 0;
+}
+.bar nav a+a{margin-left:22px;position:relative}
+.bar nav a:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+.bar .menu{display:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:clamp(34px,7vh,72px);padding-bottom:clamp(28px,5vh,48px)}
+.hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,4vh,40px)}
+.hero-top .k{display:flex;gap:14px;align-items:baseline}
+.hero-top .k span{display:inline-block;width:7px;height:7px;background:var(--acc);margin-right:10px;vertical-align:middle}
+h1{
+  margin:0 0 clamp(24px,4vh,38px);font-weight:800;
+  font-size:clamp(2.9rem,11vw,8.2rem);line-height:.86;letter-spacing:-.05em;
+}
+h1 em{font-style:normal;color:var(--acc)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:start}
+.hero-grid .lede{font-size:clamp(1rem,2.2vw,1.24rem);line-height:1.55;margin:0;max-width:40ch;letter-spacing:-.01em}
+.hero-grid .lede b{font-weight:600;box-shadow:inset 0 -.5em 0 rgba(255,59,0,.22)}
+.spec{border-top:1px solid var(--ink)}
+.spec dl{margin:0}
+.spec .line{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.spec .line dt{color:var(--muted);margin:0}
+.spec .line dd{margin:0;text-align:right;font-weight:600}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.link-btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  padding:11px 16px;border:1px solid var(--ink);background:transparent;
+  transition:background .16s,color .16s;
+}
+.link-btn.solid{background:var(--ink);color:var(--paper)}
+.link-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ---------- section shell ---------- */
+section{padding:clamp(34px,5vh,64px) 0}
+.sec-head{
+  display:flex;align-items:center;gap:16px;border-top:1px solid var(--ink);
+  padding-top:12px;margin-bottom:clamp(26px,4vh,44px);
+}
+.sec-head .no{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--acc);font-weight:600}
+.sec-head h2{
+  margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1;font-weight:700;
+}
+.sec-head .aside{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
+.about-grid p{margin:0 0 16px}
+.about-grid p:last-child{margin-bottom:0}
+
+.factlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.factlist li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.factlist .t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:0 0 96px;padding-top:3px}
+
+/* ---------- skills ---------- */
+.matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.matrix .col{padding:16px 16px 4px 0;border-right:1px solid var(--rule)}
+.matrix .col:last-child{border-right:0;padding-right:0}
+.matrix h3{margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.matrix ul{list-style:none;margin:0;padding:0}
+.matrix li{font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule);color:#2b2723}
+.matrix li:last-child{border-bottom:0}
+
+/* ---------- work rows ---------- */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.row{
+  display:grid;grid-template-columns:64px 1fr 210px 92px;gap:clamp(14px,2.4vw,28px);
+  align-items:start;padding:22px 14px 22px 0;border-bottom:1px solid var(--rule);
+  position:relative;transition:background .18s,color .18s,padding .18s;
+}
+.row:hover{background:var(--ink);color:var(--paper);padding-left:14px;padding-right:14px}
+.row:hover .num,.row:hover .tags span,.row:hover .yr{color:#cfc7ba}
+.row:hover .desc{color:#e8e3d9}
+.row:hover .go{color:var(--acc)}
+.row:hover .tags span{border-color:#4a443c}
+.num{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);padding-top:4px}
+.row h3{margin:0 0 8px;font-size:clamp(1.08rem,2.4vw,1.34rem);letter-spacing:-.02em;line-height:1.2;font-weight:700}
+.desc{margin:0;font-size:14.5px;line-height:1.6;color:#3a352f;max-width:60ch}
+.res{margin:9px 0 0;font-size:14px;font-weight:600}
+.res b{background:rgba(255,59,0,.16);padding:1px 5px}
+.row:hover .res b{background:rgba(255,59,0,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-dark);padding:3px 7px;color:var(--muted)}
+.yr{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);text-align:right;padding-top:4px}
+.go{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.go:hover{color:var(--acc);border-color:var(--acc)}
+.soon{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-block;margin-top:12px;border:1px solid var(--rule-dark);padding:2px 7px}
+.team{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- highlights table ---------- */
+.htable{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.htable tr{border-bottom:1px solid var(--rule)}
+.htable th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:8px 0;border-bottom:1px solid var(--rule)}
+.htable td{padding:16px 12px 16px 0;vertical-align:top;font-size:14.5px}
+.htable td.d{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;width:130px}
+.htable th:nth-child(2),.htable td.w{width:290px}
+.htable td.w{font-weight:600}
+.htable td.n{color:#3a352f}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--ink);padding-top:clamp(26px,4vh,44px)}
+.contact h2{
+  margin:0;font-size:clamp(2.2rem,8vw,5.4rem);line-height:.9;letter-spacing:-.05em;font-weight:800;
+}
+.contact h2 em{font-style:normal;color:var(--acc)}
+.contact p{margin:22px 0 0;max-width:52ch;font-size:15.5px}
+.clinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vh,44px);border-top:1px solid var(--rule)}
+.clinks a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  text-decoration:none;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);
+  transition:background .16s,color .16s,padding .16s;
+}
+.clinks a:hover{background:var(--ink);color:var(--paper);padding-left:12px}
+.clinks .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.clinks a:hover .lbl{color:#cfc7ba}
+.clinks .val{font-size:14.5px;font-weight:600}
+
+footer{padding:26px 0 46px;border-top:1px solid var(--rule);margin-top:clamp(40px,6vh,70px)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* reveal */
+.js .rev{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .rev{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .matrix{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .matrix .col{border-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}
+  .row{grid-template-columns:44px 1fr}
+  .row .tags,.row .yr{grid-column:2}
+  .yr{text-align:left}
+  .clinks{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar nav{display:none}
+  .bar nav.open{
+    display:flex;flex-direction:column;align-items:flex-start;gap:0;
+    position:absolute;top:56px;left:0;right:0;background:var(--paper);
+    border-bottom:1px solid var(--ink);padding:6px var(--pad) 14px;
+  }
+  .bar nav.open a{padding:11px 0;font-size:12.5px;border-bottom:1px solid var(--rule);width:100%}
+  .bar nav.open a+a{margin-left:0}
+  .bar .menu{display:block}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .aside{margin-left:0;flex-basis:100%;text-align:left}
+  .htable td.d{width:auto;white-space:normal}
+  .htable thead{display:none}
+  .htable tr{display:block;padding:14px 0}
+  .htable td{display:block;padding:0 0 4px}
+}
+</style>
 </head>
-
 <body>
-  <!-- Skip link: keyboard users jump straight to the content -->
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
 
-  <!-- ============================================================
-       NAVBAR
-       ============================================================ -->
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="nav__logo" href="#top">Mahmoud&nbsp;<span>Omran</span></a>
-
-      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <ul class="nav__menu" id="navMenu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#highlights">Highlights</a></li>
-        <li><a class="nav__cta" href="#contact">Contact</a></li>
-      </ul>
+<header class="bar">
+  <div class="wrap">
+    <a class="id" href="#top"><b>Mahmoud Omran</b> &nbsp;/&nbsp; portfolio</a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#highlights">Record</a>
+      <a href="#contact">Contact</a>
     </nav>
-  </header>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
 
-  <main id="main">
+<main id="top">
 
-    <!-- ============================================================
-         HERO  -  EDIT ME: name, one-line title, short pitch
-         ============================================================ -->
-    <section class="hero">
-      <div class="container hero__inner">
-        <p class="hero__eyebrow">AI &amp; Data Science student &middot; Egypt</p>
-        <h1 class="hero__name">Mahmoud Omran</h1>
-        <p class="hero__title">
-          First-year AI &amp; Data Science student at SUTech Elsewedy University.
-          I learn by building: machine learning on real data, ESP32 hardware, and small web apps.
-        </p>
-
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#projects">See my projects</a>
-          <a class="btn btn--ghost" href="https://github.com/mahmood-omran" target="_blank" rel="noopener">GitHub</a>
-        </div>
-
-        <ul class="hero__facts">
-          <li><strong>2026</strong><span>Started AI &amp; Data Science</span></li>
-          <li><strong>2030</strong><span>Expected graduation</span></li>
-          <li><strong>6</strong><span>Public repos</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ABOUT  -  EDIT ME: your story in your own words
-         ============================================================ -->
-    <section class="section" id="about">
-      <div class="container">
-        <h2 class="section__title">About me</h2>
-
-        <div class="about">
-          <div class="about__text">
-            <p>
-              I am a first-year student in AI &amp; Data Science at SUTech Elsewedy University (SUT)
-              in Egypt, expected to graduate in 2030. Most of what I know so far comes from
-              building things and then writing down what worked.
-            </p>
-            <p>
-              My projects so far go in three directions: machine learning on real data
-              (a signal-processing pipeline for muscle signals, a text classifier for Arabic reviews),
-              embedded hardware (a four-wheel ESP32 robot car), and small web apps with Python
-              and FastAPI.
-            </p>
-            <p>
-              I am also a Human Resources member at OFOQ, a student club at my university,
-              where I help organise activities for other students.
-            </p>
-            <p>
-              Right now I am working through the fundamentals: Python, statistics, and the
-              maths behind the models I use, one project at a time.
-            </p>
-          </div>
-
-          <aside class="about__card">
-            <h3>Quick facts</h3>
-            <dl>
-              <div><dt>Studying</dt><dd>AI &amp; Data Science, SUTech Elsewedy University</dd></div>
-              <div><dt>Year</dt><dd>First year (2026 &ndash; 2030)</dd></div>
-              <div><dt>Based in</dt><dd>Egypt</dd></div>
-              <div><dt>Focus</dt><dd>Machine learning, embedded systems, Python</dd></div>
-              <div><dt>Currently</dt><dd>Learning Python properly, building in public</dd></div>
-            </dl>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SKILLS  -  EDIT ME: add or remove a <span class="chip">
-         ============================================================ -->
-    <section class="section section--alt" id="skills">
-      <div class="container">
-        <h2 class="section__title">Skills</h2>
-        <p class="section__lead">Tools I have actually used in a project. Everything here is at learning level, not expert level.</p>
-
-        <div class="skills">
-          <article class="skill-card">
-            <h3>Languages</h3>
-            <ul class="chips">
-              <li class="chip">Python</li>
-              <li class="chip">C++ (Arduino)</li>
-              <li class="chip">JavaScript (basics)</li>
-              <li class="chip">SQL (basics)</li>
-              <li class="chip">HTML &amp; CSS</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Data &amp; machine learning</h3>
-            <ul class="chips">
-              <li class="chip">NumPy</li>
-              <li class="chip">pandas</li>
-              <li class="chip">scikit-learn</li>
-              <li class="chip">SciPy (signal processing)</li>
-              <li class="chip">Matplotlib</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Web &amp; backend</h3>
-            <ul class="chips">
-              <li class="chip">FastAPI</li>
-              <li class="chip">WebSocket</li>
-              <li class="chip">SQLite</li>
-              <li class="chip">REST APIs</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Hardware</h3>
-            <ul class="chips">
-              <li class="chip">ESP32</li>
-              <li class="chip">Arduino IDE</li>
-              <li class="chip">Sensors &amp; motor drivers</li>
-              <li class="chip">Servo control</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Tools</h3>
-            <ul class="chips">
-              <li class="chip">Git &amp; GitHub</li>
-              <li class="chip">Jupyter</li>
-              <li class="chip">Linux basics</li>
-              <li class="chip">VS Code</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PROJECTS
-         EDIT ME: copy one <article class="project"> block to add a project.
-         Delete a block to remove one. Change the href to the real link.
-         ============================================================ -->
-    <section class="section" id="projects">
-      <div class="container">
-        <h2 class="section__title">Projects</h2>
-        <p class="section__lead">Most of these are public on my GitHub. Team projects say so.</p>
-
-        <div class="projects">
-
-          <!-- Project 1 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>EMG Winter Soldier &mdash; Phase 0</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              My own implementation of Phase 0 of the open-source EMG Winter Soldier Arm project:
-              take public muscle-signal (sEMG) data, bandpass filter it, cut it into 500&nbsp;ms windows,
-              extract 312 features per window, and train a classifier. Runs on a laptop, no hardware needed.
-              The notebook explains every step and reports the honest numbers.
-            </p>
-            <p class="project__result">
-              <strong>Result:</strong> 92.6% accuracy on 6 gestures (13% majority baseline), with a
-              shuffled-label check at 15% to prove the pipeline does not leak.
-            </p>
-            <ul class="chips">
-              <li class="chip">Python</li>
-              <li class="chip">NumPy</li>
-              <li class="chip">SciPy</li>
-              <li class="chip">scikit-learn</li>
-              <li class="chip">Signal processing</li>
-            </ul>
-            <p class="project__meta">Learning implementation of someone else's open-source project &middot; MIT</p>
-            <div class="project__links">
-              <a href="https://github.com/mahmood-omran/emg-winter-soldier-phase0" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>StellarIS</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              A turn-based space mission design game for the NASA Space Apps Challenge: design a
-              spacecraft, launch it to the Moon or Mars, and find out why the mission worked or failed.
-              I led the team and did the physics side (delta-v, mass, power, budget).
-            </p>
-            <ul class="chips">
-              <li class="chip">HTML</li>
-              <li class="chip">JavaScript</li>
-              <li class="chip">Physics</li>
-              <li class="chip">Team project</li>
-            </ul>
-            <div class="project__links">
-              <a href="https://mahmood-omran.github.io/stellaris/" target="_blank" rel="noopener">Play it &rarr;</a>
-              <a href="https://github.com/mahmood-omran/stellaris" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>Lawgic</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              An AI assistant for smart contracts, built with a university team for the Huawei ICT
-              Competition: paste a contract, get the important terms extracted and reviewed, and
-              generate an escrow contract from a template. React/HTML front end, FastAPI and SQLite
-              backend, an external AI API for the language part.
-            </p>
-            <ul class="chips">
-              <li class="chip">FastAPI</li>
-              <li class="chip">SQLite</li>
-              <li class="chip">AI API</li>
-              <li class="chip">Team project</li>
-            </ul>
-            <div class="project__links">
-              <a href="https://github.com/mahmood-omran/lawgic" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>ESP Wheels</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              A four-wheel robot car on ESP32: drive it from your phone over Wi-Fi, let it follow a
-              line or avoid obstacles, and read temperature and gas sensors with an alarm.
-              A university team project of eight people; I did the hardware and wiring.
-            </p>
-            <ul class="chips">
-              <li class="chip">ESP32</li>
-              <li class="chip">Arduino C++</li>
-              <li class="chip">Sensors</li>
-              <li class="chip">Team project</li>
-            </ul>
-            <div class="project__links">
-              <a href="https://github.com/mahmood-omran/esp-wheels" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 5 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>Arabic sentiment classifier</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              A sentiment classifier for Arabic book reviews (the LABR dataset): clean the text,
-              turn it into TF-IDF features, and compare linear models. Small enough to train on a
-              laptop, with the evaluation written out so I could see where it fails.
-            </p>
-            <p class="project__result"><strong>Result:</strong> 84.2% test accuracy.</p>
-            <ul class="chips">
-              <li class="chip">Python</li>
-              <li class="chip">scikit-learn</li>
-              <li class="chip">TF-IDF</li>
-              <li class="chip">NLP</li>
-            </ul>
-            <div class="project__links">
-              <a href="https://github.com/mahmood-omran/arabic-sentiment" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 6 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>Matrix</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              A small ordering app for cafés and restaurants: customers order from their own phone,
-              and the cashier gets the order live, without refreshing anything. Built with FastAPI
-              and WebSockets.
-            </p>
-            <ul class="chips">
-              <li class="chip">Python</li>
-              <li class="chip">FastAPI</li>
-              <li class="chip">WebSocket</li>
-            </ul>
-            <div class="project__links">
-              <span class="project__note">Not public yet</span>
-            </div>
-          </article>
-
-          <!-- Project 7 -->
-          <article class="project">
-            <div class="project__head">
-              <h3>Content Creation Infrastructure</h3>
-              <span class="project__year">2026</span>
-            </div>
-            <p class="project__desc">
-              A free, open-source toolkit for people who make content: 25 tools for scripts, audio,
-              visuals and video automation, with Arabic documentation and workflow templates that go
-              from an idea to a finished video. Everything runs locally.
-            </p>
-            <ul class="chips">
-              <li class="chip">Python</li>
-              <li class="chip">FFmpeg</li>
-              <li class="chip">Open source</li>
-            </ul>
-            <div class="project__links">
-              <a href="https://github.com/mahmood-omran/Content-Creation-Infrastructure" target="_blank" rel="noopener">Code &rarr;</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         HIGHLIGHTS  -  EDIT ME: only real things, with dates
-         ============================================================ -->
-    <section class="section section--alt" id="highlights">
-      <div class="container">
-        <h2 class="section__title">Highlights</h2>
-
-        <ul class="timeline">
-          <li>
-            <span class="timeline__year">2026</span>
-            <div>
-              <h3>NASA Space Apps Challenge, Cairo</h3>
-              <p>Took part with a team and built StellarIS, a space mission design game. I led the team and the physics work.</p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline__year">2026</span>
-            <div>
-              <h3>Huawei ICT Competition</h3>
-              <p>Team project Lawgic, an AI contract assistant. The team moved on to the second stage.</p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline__year">2026 &ndash; now</span>
-            <div>
-              <h3>Human Resources member, OFOQ Club</h3>
-              <p>A student club at SUTech Elsewedy University; I help organise activities and events.</p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline__year">2026</span>
-            <div>
-              <h3>HCIA-AI V4.0</h3>
-              <p>Completed Huawei's AI certification course.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CONTACT  -  EDIT ME: email, LinkedIn, GitHub
-         ============================================================ -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact">
-          <h2 class="section__title">Get in touch</h2>
-          <p class="contact__lead">
-            Open to internships, student collaborations, and any project where I can learn something new.
-            Email is the fastest way to reach me.
-          </p>
-
-          <div class="contact__links">
-            <a class="btn btn--primary" href="mailto:Mahmoud260104575@sut.edu.eg">Email me</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/mahmood-omran/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn btn--ghost" href="https://github.com/mahmood-omran" target="_blank" rel="noopener">GitHub</a>
-          </div>
-
-          <p class="contact__email">
-            <a href="mailto:Mahmoud260104575@sut.edu.eg">Mahmoud260104575@sut.edu.eg</a>
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>&copy; <span id="year">2026</span> Mahmoud Omran</p>
-      <p>Built with plain HTML, CSS and JavaScript. Hosted on GitHub Pages.</p>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="k mono"><span></span>AI &amp; Data Science &middot; Egypt</div>
+      <div class="mono">Index &nbsp;2026</div>
     </div>
-  </footer>
 
-  <script src="script.js"></script>
+    <h1>Mahmoud<br>Omran<em>.</em></h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="lede">
+          First-year <b>AI &amp; Data Science</b> student at SUTech Elsewedy University.
+          I learn by building: machine learning on real data, ESP32 hardware,
+          and small Python web apps.
+        </p>
+        <div class="hero-cta">
+          <a class="link-btn solid" href="#work">Work &darr;</a>
+          <a class="link-btn" href="https://github.com/mahmood-omran" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
+
+      <div class="spec">
+        <dl>
+          <div class="line"><dt>Field</dt><dd>AI &amp; Data Science</dd></div>
+          <div class="line"><dt>University</dt><dd>SUTech Elsewedy</dd></div>
+          <div class="line"><dt>Year</dt><dd>First &middot; 2026&ndash;2030</dd></div>
+          <div class="line"><dt>Location</dt><dd>Egypt</dd></div>
+          <div class="line"><dt>Focus</dt><dd>ML &middot; embedded &middot; Python</dd></div>
+          <div class="line"><dt>Projects</dt><dd>7</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>About</h2>
+      <span class="aside">In short</span>
+    </div>
+    <div class="about-grid">
+      <div class="rev">
+        <p class="first">
+          I am a first-year student in AI &amp; Data Science at SUTech Elsewedy University (SUT)
+          in Egypt, expected to graduate in 2030. Most of what I know so far comes from building
+          things and then writing down what worked.
+        </p>
+        <p>
+          My projects go in three directions: machine learning on real data (a signal-processing
+          pipeline for muscle signals, a text classifier for Arabic reviews), embedded hardware
+          (a four-wheel ESP32 robot car), and small web apps with Python and FastAPI.
+        </p>
+        <p>
+          I am also a Human Resources member at OFOQ, a student club at my university, where I help
+          organise activities for other students. Right now I am working through the fundamentals:
+          Python, statistics, and the maths behind the models I use, one project at a time.
+        </p>
+      </div>
+      <ul class="factlist rev">
+        <li><span class="t">Studying</span><span>AI &amp; Data Science, SUTech Elsewedy University</span></li>
+        <li><span class="t">Year</span><span>First year (2026 &ndash; 2030)</span></li>
+        <li><span class="t">Based in</span><span>Egypt</span></li>
+        <li><span class="t">Focus</span><span>Machine learning, embedded systems, Python</span></li>
+        <li><span class="t">Currently</span><span>Learning Python properly, building in public</span></li>
+        <li><span class="t">Also</span><span>HR member, OFOQ student club</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>Skills</h2>
+      <span class="aside">Used in a real project &middot; learning level</span>
+    </div>
+    <div class="matrix rev">
+      <div class="col">
+        <h3>Languages</h3>
+        <ul><li>Python</li><li>C++ (Arduino)</li><li>JavaScript (basics)</li><li>SQL (basics)</li><li>HTML &amp; CSS</li></ul>
+      </div>
+      <div class="col">
+        <h3>Data &amp; ML</h3>
+        <ul><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>SciPy</li><li>Matplotlib</li></ul>
+      </div>
+      <div class="col">
+        <h3>Web &amp; backend</h3>
+        <ul><li>FastAPI</li><li>WebSocket</li><li>SQLite</li><li>REST APIs</li></ul>
+      </div>
+      <div class="col">
+        <h3>Hardware</h3>
+        <ul><li>ESP32</li><li>Arduino IDE</li><li>Sensors &amp; drivers</li><li>Servo control</li></ul>
+      </div>
+      <div class="col">
+        <h3>Tools</h3>
+        <ul><li>Git &amp; GitHub</li><li>Jupyter</li><li>Linux basics</li><li>VS Code</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>Work</h2>
+      <span class="aside">7 projects &middot; public on GitHub</span>
+    </div>
+
+    <ul class="rows">
+
+      <li class="row rev">
+        <span class="num">01</span>
+        <div>
+          <h3>EMG Winter Soldier &mdash; Phase 0</h3>
+          <p class="desc">
+            My own implementation of Phase 0 of the open-source EMG Winter Soldier Arm project:
+            take public muscle-signal (sEMG) data, bandpass filter it, cut it into 500&nbsp;ms
+            windows, extract 312 features per window, and train a classifier. Runs on a laptop,
+            no hardware needed. The notebook explains every step and reports the honest numbers.
+          </p>
+          <p class="res">92.6% accuracy on 6 gestures &middot; 13% baseline &middot; shuffled-label check 15%</p>
+          <a class="go" href="https://github.com/mahmood-omran/emg-winter-soldier-phase0" target="_blank" rel="noopener">Code &#8599;</a>
+          <span class="team">&nbsp;&middot; my implementation of an open-source project &middot; MIT</span>
+        </div>
+        <ul class="tags"><li><span>Python</span></li><li><span>NumPy</span></li><li><span>SciPy</span></li><li><span>scikit-learn</span></li><li><span>Signal</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">02</span>
+        <div>
+          <h3>StellarIS</h3>
+          <p class="desc">
+            A turn-based space mission design game for the NASA Space Apps Challenge: design a
+            spacecraft, launch it to the Moon or Mars, and find out why the mission worked or failed.
+            I led the team and did the physics side (delta-v, mass, power, budget).
+          </p>
+          <a class="go" href="https://mahmood-omran.github.io/stellaris/" target="_blank" rel="noopener">Play &#8599;</a>
+          <a class="go" href="https://github.com/mahmood-omran/stellaris" target="_blank" rel="noopener">Code &#8599;</a>
+          <span class="team">&nbsp;&middot; team project</span>
+        </div>
+        <ul class="tags"><li><span>HTML</span></li><li><span>JavaScript</span></li><li><span>Physics</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">03</span>
+        <div>
+          <h3>Lawgic</h3>
+          <p class="desc">
+            An AI assistant for smart contracts, built with a university team for the Huawei ICT
+            Competition: paste a contract, get the important terms extracted and reviewed, and
+            generate an escrow contract from a template. React/HTML front end, FastAPI and SQLite
+            backend, an external AI API for the language part.
+          </p>
+          <a class="go" href="https://github.com/mahmood-omran/lawgic" target="_blank" rel="noopener">Code &#8599;</a>
+          <span class="team">&nbsp;&middot; team project</span>
+        </div>
+        <ul class="tags"><li><span>FastAPI</span></li><li><span>SQLite</span></li><li><span>AI API</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">04</span>
+        <div>
+          <h3>ESP Wheels</h3>
+          <p class="desc">
+            A four-wheel robot car on ESP32: drive it from your phone over Wi-Fi, let it follow a
+            line or avoid obstacles, and read temperature and gas sensors with an alarm.
+            A university team project of eight people; I did the hardware and wiring.
+          </p>
+          <a class="go" href="https://github.com/mahmood-omran/esp-wheels" target="_blank" rel="noopener">Code &#8599;</a>
+          <span class="team">&nbsp;&middot; team of eight &middot; hardware</span>
+        </div>
+        <ul class="tags"><li><span>ESP32</span></li><li><span>Arduino C++</span></li><li><span>Sensors</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">05</span>
+        <div>
+          <h3>Arabic sentiment classifier</h3>
+          <p class="desc">
+            A sentiment classifier for Arabic book reviews (the LABR dataset): clean the text, turn
+            it into TF-IDF features, and compare linear models. Small enough to train on a laptop,
+            with the evaluation written out so I could see where it fails.
+          </p>
+          <p class="res">84.2% test accuracy</p>
+          <a class="go" href="https://github.com/mahmood-omran/arabic-sentiment" target="_blank" rel="noopener">Code &#8599;</a>
+        </div>
+        <ul class="tags"><li><span>Python</span></li><li><span>scikit-learn</span></li><li><span>TF-IDF</span></li><li><span>NLP</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">06</span>
+        <div>
+          <h3>Matrix</h3>
+          <p class="desc">
+            A small ordering app for caf&eacute;s and restaurants: customers order from their own phone,
+            and the cashier gets the order live, without refreshing anything. Built with FastAPI
+            and WebSockets.
+          </p>
+          <span class="soon">Not public yet</span>
+        </div>
+        <ul class="tags"><li><span>Python</span></li><li><span>FastAPI</span></li><li><span>WebSocket</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+      <li class="row rev">
+        <span class="num">07</span>
+        <div>
+          <h3>Content Creation Infrastructure</h3>
+          <p class="desc">
+            A free, open-source toolkit for people who make content: 25 tools for scripts, audio,
+            visuals and video automation, with Arabic documentation and workflow templates that go
+            from an idea to a finished video. Everything runs locally.
+          </p>
+          <a class="go" href="https://github.com/mahmood-omran/Content-Creation-Infrastructure" target="_blank" rel="noopener">Code &#8599;</a>
+        </div>
+        <ul class="tags"><li><span>Python</span></li><li><span>FFmpeg</span></li><li><span>Open source</span></li></ul>
+        <span class="yr">2026</span>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section id="highlights">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>Record</h2>
+      <span class="aside">Only real things, with dates</span>
+    </div>
+    <table class="htable rev">
+      <thead>
+        <tr><th>When</th><th>What</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="d">2026</td>
+          <td class="w">NASA Space Apps Challenge, Cairo</td>
+          <td class="n">Took part with a team and built StellarIS, a space mission design game. I led the team and the physics work.</td>
+        </tr>
+        <tr>
+          <td class="d">2026</td>
+          <td class="w">Huawei ICT Competition</td>
+          <td class="n">Team project Lawgic, an AI contract assistant. The team moved on to the second stage.</td>
+        </tr>
+        <tr>
+          <td class="d">2026 &ndash; now</td>
+          <td class="w">HR member, OFOQ Club</td>
+          <td class="n">A student club at SUTech Elsewedy University; I help organise activities and events.</td>
+        </tr>
+        <tr>
+          <td class="d">2026</td>
+          <td class="w">HCIA-AI V4.0</td>
+          <td class="n">Completed Huawei's AI certification course.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact rev">
+      <div class="sec-head" style="border-top:0;padding-top:0">
+        <span class="no">05</span>
+        <h2>Contact</h2>
+      </div>
+      <h2>Say hello<em>.</em></h2>
+      <p>Open to internships, student collaborations, and any project where I can learn something new. Email is the fastest way to reach me.</p>
+      <div class="clinks">
+        <a href="mailto:Mahmoud260104575@sut.edu.eg">
+          <span class="lbl">Email</span><span class="val">Mahmoud260104575@sut.edu.eg</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mahmood-omran/" target="_blank" rel="noopener">
+          <span class="lbl">LinkedIn</span><span class="val">mahmood-omran &#8599;</span>
+        </a>
+        <a href="https://github.com/mahmood-omran" target="_blank" rel="noopener">
+          <span class="lbl">GitHub</span><span class="val">mahmood-omran &#8599;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Mahmoud Omran</span>
+    <span>Hand-written HTML &amp; CSS</span>
+  </div>
+</footer>
+
+<script>
+// Small jobs only: mobile menu, year, fade-in on scroll.
+(function () {
+  var menu = document.getElementById('menu');
+  var nav = document.getElementById('nav');
+  if (menu && nav) {
+    menu.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.textContent = open ? 'Close' : 'Menu';
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+        menu.textContent = 'Menu';
+      }
+    });
+  }
+
+  var y = document.getElementById('year');
+  if (y) { y.textContent = new Date().getFullYear(); }
+
+  var items = document.querySelectorAll('.rev');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
