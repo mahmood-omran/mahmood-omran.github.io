@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       EDIT ME: page title and description (shown in Google + browser tab)
+       ============================================================ -->
+  <title>Mahmoud Omran | AI &amp; Data Science Student</title>
+  <meta name="description" content="Mahmoud Omran - AI and Data Science student at SUTech Elsewedy University. Machine learning, ESP32 hardware and small web apps, built and documented in public." />
+  <meta name="author" content="Mahmoud Omran" />
+
+  <!-- Open Graph: how the link looks when shared on WhatsApp / LinkedIn -->
+  <meta property="og:title" content="Mahmoud Omran | AI &amp; Data Science Student" />
+  <meta property="og:description" content="I learn by building: machine learning on real data, ESP32 hardware, and small web apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mahmood-omran.github.io/" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231f6feb'/><text x='50' y='68' font-size='52' font-family='system-ui,sans-serif' font-weight='700' fill='white' text-anchor='middle'>M</text></svg>" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Skip link: keyboard users jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__logo" href="#top">Mahmoud&nbsp;<span>Omran</span></a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a class="nav__cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO  -  EDIT ME: name, one-line title, short pitch
+         ============================================================ -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">AI &amp; Data Science student &middot; Egypt</p>
+        <h1 class="hero__name">Mahmoud Omran</h1>
+        <p class="hero__title">
+          First-year AI &amp; Data Science student at SUTech Elsewedy University.
+          I learn by building: machine learning on real data, ESP32 hardware, and small web apps.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">See my projects</a>
+          <a class="btn btn--ghost" href="https://github.com/mahmood-omran" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><strong>2026</strong><span>Started AI &amp; Data Science</span></li>
+          <li><strong>2030</strong><span>Expected graduation</span></li>
+          <li><strong>6</strong><span>Public repos</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT  -  EDIT ME: your story in your own words
+         ============================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title">About me</h2>
+
+        <div class="about">
+          <div class="about__text">
+            <p>
+              I am a first-year student in AI &amp; Data Science at SUTech Elsewedy University (SUT)
+              in Egypt, expected to graduate in 2030. Most of what I know so far comes from
+              building things and then writing down what worked.
+            </p>
+            <p>
+              My projects so far go in three directions: machine learning on real data
+              (a signal-processing pipeline for muscle signals, a text classifier for Arabic reviews),
+              embedded hardware (a four-wheel ESP32 robot car), and small web apps with Python
+              and FastAPI.
+            </p>
+            <p>
+              I am also a Human Resources member at OFOQ, a student club at my university,
+              where I help organise activities for other students.
+            </p>
+            <p>
+              Right now I am working through the fundamentals: Python, statistics, and the
+              maths behind the models I use, one project at a time.
+            </p>
+          </div>
+
+          <aside class="about__card">
+            <h3>Quick facts</h3>
+            <dl>
+              <div><dt>Studying</dt><dd>AI &amp; Data Science, SUTech Elsewedy University</dd></div>
+              <div><dt>Year</dt><dd>First year (2026 &ndash; 2030)</dd></div>
+              <div><dt>Based in</dt><dd>Egypt</dd></div>
+              <div><dt>Focus</dt><dd>Machine learning, embedded systems, Python</dd></div>
+              <div><dt>Currently</dt><dd>Learning Python properly, building in public</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS  -  EDIT ME: add or remove a <span class="chip">
+         ============================================================ -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <h2 class="section__title">Skills</h2>
+        <p class="section__lead">Tools I have actually used in a project. Everything here is at learning level, not expert level.</p>
+
+        <div class="skills">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">C++ (Arduino)</li>
+              <li class="chip">JavaScript (basics)</li>
+              <li class="chip">SQL (basics)</li>
+              <li class="chip">HTML &amp; CSS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Data &amp; machine learning</h3>
+            <ul class="chips">
+              <li class="chip">NumPy</li>
+              <li class="chip">pandas</li>
+              <li class="chip">scikit-learn</li>
+              <li class="chip">SciPy (signal processing)</li>
+              <li class="chip">Matplotlib</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Web &amp; backend</h3>
+            <ul class="chips">
+              <li class="chip">FastAPI</li>
+              <li class="chip">WebSocket</li>
+              <li class="chip">SQLite</li>
+              <li class="chip">REST APIs</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Hardware</h3>
+            <ul class="chips">
+              <li class="chip">ESP32</li>
+              <li class="chip">Arduino IDE</li>
+              <li class="chip">Sensors &amp; motor drivers</li>
+              <li class="chip">Servo control</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <ul class="chips">
+              <li class="chip">Git &amp; GitHub</li>
+              <li class="chip">Jupyter</li>
+              <li class="chip">Linux basics</li>
+              <li class="chip">VS Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS
+         EDIT ME: copy one <article class="project"> block to add a project.
+         Delete a block to remove one. Change the href to the real link.
+         ============================================================ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title">Projects</h2>
+        <p class="section__lead">Most of these are public on my GitHub. Team projects say so.</p>
+
+        <div class="projects">
+
+          <!-- Project 1 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>EMG Winter Soldier &mdash; Phase 0</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              My own implementation of Phase 0 of the open-source EMG Winter Soldier Arm project:
+              take public muscle-signal (sEMG) data, bandpass filter it, cut it into 500&nbsp;ms windows,
+              extract 312 features per window, and train a classifier. Runs on a laptop, no hardware needed.
+              The notebook explains every step and reports the honest numbers.
+            </p>
+            <p class="project__result">
+              <strong>Result:</strong> 92.6% accuracy on 6 gestures (13% majority baseline), with a
+              shuffled-label check at 15% to prove the pipeline does not leak.
+            </p>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">NumPy</li>
+              <li class="chip">SciPy</li>
+              <li class="chip">scikit-learn</li>
+              <li class="chip">Signal processing</li>
+            </ul>
+            <p class="project__meta">Learning implementation of someone else's open-source project &middot; MIT</p>
+            <div class="project__links">
+              <a href="https://github.com/mahmood-omran/emg-winter-soldier-phase0" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>StellarIS</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              A turn-based space mission design game for the NASA Space Apps Challenge: design a
+              spacecraft, launch it to the Moon or Mars, and find out why the mission worked or failed.
+              I led the team and did the physics side (delta-v, mass, power, budget).
+            </p>
+            <ul class="chips">
+              <li class="chip">HTML</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">Physics</li>
+              <li class="chip">Team project</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://mahmood-omran.github.io/stellaris/" target="_blank" rel="noopener">Play it &rarr;</a>
+              <a href="https://github.com/mahmood-omran/stellaris" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>Lawgic</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              An AI assistant for smart contracts, built with a university team for the Huawei ICT
+              Competition: paste a contract, get the important terms extracted and reviewed, and
+              generate an escrow contract from a template. React/HTML front end, FastAPI and SQLite
+              backend, an external AI API for the language part.
+            </p>
+            <ul class="chips">
+              <li class="chip">FastAPI</li>
+              <li class="chip">SQLite</li>
+              <li class="chip">AI API</li>
+              <li class="chip">Team project</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/mahmood-omran/lawgic" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>ESP Wheels</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              A four-wheel robot car on ESP32: drive it from your phone over Wi-Fi, let it follow a
+              line or avoid obstacles, and read temperature and gas sensors with an alarm.
+              A university team project of eight people; I did the hardware and wiring.
+            </p>
+            <ul class="chips">
+              <li class="chip">ESP32</li>
+              <li class="chip">Arduino C++</li>
+              <li class="chip">Sensors</li>
+              <li class="chip">Team project</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/mahmood-omran/esp-wheels" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>Arabic sentiment classifier</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              A sentiment classifier for Arabic book reviews (the LABR dataset): clean the text,
+              turn it into TF-IDF features, and compare linear models. Small enough to train on a
+              laptop, with the evaluation written out so I could see where it fails.
+            </p>
+            <p class="project__result"><strong>Result:</strong> 84.2% test accuracy.</p>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">scikit-learn</li>
+              <li class="chip">TF-IDF</li>
+              <li class="chip">NLP</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/mahmood-omran/arabic-sentiment" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>Matrix</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              A small ordering app for cafés and restaurants: customers order from their own phone,
+              and the cashier gets the order live, without refreshing anything. Built with FastAPI
+              and WebSockets.
+            </p>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">FastAPI</li>
+              <li class="chip">WebSocket</li>
+            </ul>
+            <div class="project__links">
+              <span class="project__note">Not public yet</span>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="project">
+            <div class="project__head">
+              <h3>Content Creation Infrastructure</h3>
+              <span class="project__year">2026</span>
+            </div>
+            <p class="project__desc">
+              A free, open-source toolkit for people who make content: 25 tools for scripts, audio,
+              visuals and video automation, with Arabic documentation and workflow templates that go
+              from an idea to a finished video. Everything runs locally.
+            </p>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">FFmpeg</li>
+              <li class="chip">Open source</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/mahmood-omran/Content-Creation-Infrastructure" target="_blank" rel="noopener">Code &rarr;</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HIGHLIGHTS  -  EDIT ME: only real things, with dates
+         ============================================================ -->
+    <section class="section section--alt" id="highlights">
+      <div class="container">
+        <h2 class="section__title">Highlights</h2>
+
+        <ul class="timeline">
+          <li>
+            <span class="timeline__year">2026</span>
+            <div>
+              <h3>NASA Space Apps Challenge, Cairo</h3>
+              <p>Took part with a team and built StellarIS, a space mission design game. I led the team and the physics work.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__year">2026</span>
+            <div>
+              <h3>Huawei ICT Competition</h3>
+              <p>Team project Lawgic, an AI contract assistant. The team moved on to the second stage.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__year">2026 &ndash; now</span>
+            <div>
+              <h3>Human Resources member, OFOQ Club</h3>
+              <p>A student club at SUTech Elsewedy University; I help organise activities and events.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__year">2026</span>
+            <div>
+              <h3>HCIA-AI V4.0</h3>
+              <p>Completed Huawei's AI certification course.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT  -  EDIT ME: email, LinkedIn, GitHub
+         ============================================================ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact">
+          <h2 class="section__title">Get in touch</h2>
+          <p class="contact__lead">
+            Open to internships, student collaborations, and any project where I can learn something new.
+            Email is the fastest way to reach me.
+          </p>
+
+          <div class="contact__links">
+            <a class="btn btn--primary" href="mailto:Mahmoud260104575@sut.edu.eg">Email me</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/mahmood-omran/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn--ghost" href="https://github.com/mahmood-omran" target="_blank" rel="noopener">GitHub</a>
+          </div>
+
+          <p class="contact__email">
+            <a href="mailto:Mahmoud260104575@sut.edu.eg">Mahmoud260104575@sut.edu.eg</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Mahmoud Omran</p>
+      <p>Built with plain HTML, CSS and JavaScript. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
