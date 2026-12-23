@@ -60,6 +60,7 @@ a{color:inherit}
 .bar nav a{
   font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
   text-decoration:none;color:var(--muted);padding:6px 0 6px 0;
+  transition:color .2s ease,box-shadow .2s ease;
 }
 .bar nav a+a{margin-left:22px;position:relative}
 .bar nav a:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
@@ -80,7 +81,8 @@ h1 em{font-style:normal;color:var(--acc)}
 .hero-lead{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,4vw,48px);align-items:end;margin-bottom:clamp(24px,4vh,38px)}
 .hero-lead h1{margin-bottom:0}
 .portrait{margin:0;width:clamp(170px,26vw,320px)}
-.portrait img{display:block;width:100%;height:auto;border:1px solid var(--ink);background:var(--paper-2)}
+.portrait .frame{overflow:hidden;border:1px solid var(--ink);background:var(--paper-2);line-height:0}
+.portrait img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.68,.16,1)}
 .portrait figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .hero-grid .lede{font-size:clamp(1rem,2.2vw,1.24rem);line-height:1.55;margin:0;max-width:40ch;letter-spacing:-.01em}
 .hero-grid .lede b{font-weight:600;box-shadow:inset 0 -.5em 0 rgba(255,59,0,.22)}
@@ -94,10 +96,10 @@ h1 em{font-style:normal;color:var(--acc)}
   display:inline-flex;align-items:center;gap:9px;text-decoration:none;
   font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
   padding:11px 16px;border:1px solid var(--ink);background:transparent;
-  transition:background .16s,color .16s;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
 }
 .link-btn.solid{background:var(--ink);color:var(--paper)}
-.link-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.link-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-1px)}
 
 /* ---------- section shell ---------- */
 section{padding:clamp(34px,5vh,64px) 0}
@@ -126,17 +128,24 @@ section{padding:clamp(34px,5vh,64px) 0}
 .matrix .col:last-child{border-right:0;padding-right:0}
 .matrix h3{margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
 .matrix ul{list-style:none;margin:0;padding:0}
-.matrix li{font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule);color:#2b2723}
+.matrix li{font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule);color:#2b2723;transition:color .18s ease,transform .18s ease}
+.matrix li:hover{color:var(--ink);transform:translateX(3px)}
 .matrix li:last-child{border-bottom:0}
 
 /* ---------- work rows ---------- */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .row{
   display:grid;grid-template-columns:64px 1fr 210px 92px;gap:clamp(14px,2.4vw,28px);
-  align-items:start;padding:22px 14px 22px 0;border-bottom:1px solid var(--rule);
-  position:relative;transition:background .18s,color .18s,padding .18s;
+  align-items:start;padding:22px 16px;border-bottom:1px solid var(--rule);
+  position:relative;transition:background .22s ease,color .22s ease;
 }
-.row:hover{background:var(--ink);color:var(--paper);padding-left:14px;padding-right:14px}
+.row::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);
+  transform:scaleY(0);transform-origin:50% 0;
+  transition:transform .3s cubic-bezier(.22,.68,.16,1);
+}
+.row:hover::before{transform:scaleY(1)}
+.row:hover{background:var(--ink);color:var(--paper)}
 .row:hover .num,.row:hover .tags span,.row:hover .yr{color:#cfc7ba}
 .row:hover .desc{color:#e8e3d9}
 .row:hover .go{color:var(--acc)}
@@ -150,7 +159,7 @@ section{padding:clamp(34px,5vh,64px) 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-dark);padding:3px 7px;color:var(--muted)}
 .yr{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);text-align:right;padding-top:4px}
-.go{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.go{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .18s ease,border-color .18s ease}
 .go:hover{color:var(--acc);border-color:var(--acc)}
 .soon{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-block;margin-top:12px;border:1px solid var(--rule-dark);padding:2px 7px}
 .team{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -164,6 +173,8 @@ section{padding:clamp(34px,5vh,64px) 0}
 .htable th:nth-child(2),.htable td.w{width:290px}
 .htable td.w{font-weight:600}
 .htable td.n{color:#3a352f}
+.htable tbody tr{transition:background .2s ease}
+.htable tbody tr:hover{background:rgba(18,16,14,.035)}
 
 /* ---------- contact ---------- */
 .contact{border-top:1px solid var(--ink);padding-top:clamp(26px,4vh,44px)}
@@ -174,11 +185,17 @@ section{padding:clamp(34px,5vh,64px) 0}
 .contact p{margin:22px 0 0;max-width:52ch;font-size:15.5px}
 .clinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vh,44px);border-top:1px solid var(--rule)}
 .clinks a{
-  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  text-decoration:none;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);
-  transition:background .16s,color .16s,padding .16s;
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;position:relative;
+  text-decoration:none;padding:16px;border-bottom:1px solid var(--rule);
+  transition:background .22s ease,color .22s ease;
 }
-.clinks a:hover{background:var(--ink);color:var(--paper);padding-left:12px}
+.clinks a::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);
+  transform:scaleY(0);transform-origin:50% 0;
+  transition:transform .3s cubic-bezier(.22,.68,.16,1);
+}
+.clinks a:hover::before{transform:scaleY(1)}
+.clinks a:hover{background:var(--ink);color:var(--paper)}
 .clinks .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .clinks a:hover .lbl{color:#cfc7ba}
 .clinks .val{font-size:14.5px;font-weight:600}
@@ -186,12 +203,51 @@ section{padding:clamp(34px,5vh,64px) 0}
 footer{padding:26px 0 46px;border-top:1px solid var(--rule);margin-top:clamp(40px,6vh,70px)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* reveal */
-.js .rev{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+/* reveal on scroll */
+.js .rev{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .7s cubic-bezier(.22,.68,.16,1) var(--d,0ms),
+             transform .7s cubic-bezier(.22,.68,.16,1) var(--d,0ms);
+}
 .js .rev.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .js .rev{opacity:1;transform:none;transition:none}
+/* project rows keep their own hover transition while they reveal */
+.js .row.rev{
+  transition:background .22s ease,color .22s ease,
+             opacity .7s cubic-bezier(.22,.68,.16,1) var(--d,0ms),
+             transform .7s cubic-bezier(.22,.68,.16,1) var(--d,0ms);
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .js .hero-top,.js .hero-lead h1,.js .portrait,.js .hero-grid > div:first-child,.js .spec{
+    opacity:0;transform:translateY(14px);
+    animation:heroIn .8s cubic-bezier(.22,.68,.16,1) forwards;
+  }
+  .js .hero-top{animation-delay:.04s}
+  .js .hero-lead h1{animation-delay:.12s}
+  .js .portrait{animation-delay:.2s}
+  .js .hero-grid > div:first-child{animation-delay:.28s}
+  .js .spec{animation-delay:.36s}
+  .portrait:hover .frame img{transform:scale(1.03)}
+  .bar{transition:box-shadow .25s ease}
+  .bar.is-stuck{box-shadow:0 12px 32px -26px rgba(18,16,14,.95)}
+}
+@keyframes heroIn{to{opacity:1;transform:none}}
+
+/* ---------- small polish ---------- */
+::selection{background:var(--acc);color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+section[id]{scroll-margin-top:72px}
+h1,h2{text-wrap:balance}
+.desc,.about-grid p{text-wrap:pretty}
+
+@media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
+  .js .rev,.js .rev.in{opacity:1;transform:none;transition:none}
+  .js .hero-top,.js .hero-lead h1,.js .portrait,.js .hero-grid > div:first-child,.js .spec{
+    opacity:1;transform:none;animation:none;
+  }
+  .row::before,.clinks a::before{transition:none}
 }
 
 /* ---------- responsive ---------- */
@@ -257,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
     <div class="hero-lead">
       <h1>Mahmoud<br>Omran<em>.</em></h1>
       <figure class="portrait">
-        <img src="portrait.jpg" alt="Mahmoud Omran" width="800" height="1000" decoding="async">
+        <div class="frame"><img src="portrait.jpg" alt="Mahmoud Omran" width="800" height="1000" decoding="async"></div>
         <figcaption><span>Portrait</span><span>2026</span></figcaption>
       </figure>
     </div>
@@ -562,8 +618,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 </footer>
 
 <script>
-// Small jobs only: mobile menu, year, fade-in on scroll.
+// Motion and small jobs. No libraries: one observer, one scroll listener.
 (function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. reveal blocks as they reach the screen */
+  try {
+    var groups = [
+      { sel: '.sec-head', step: 0 },
+      { sel: '.about-grid > *', step: 80 },
+      { sel: '.matrix', step: 0 },
+      { sel: '.rows > .row', step: 60 },
+      { sel: '.htable', step: 0 },
+      { sel: '.contact', step: 0 }
+    ];
+    var targets = [];
+    groups.forEach(function (g) {
+      Array.prototype.forEach.call(document.querySelectorAll(g.sel), function (el, i) {
+        el.classList.add('rev');
+        if (g.step && i) { el.style.setProperty('--d', Math.min(i * g.step, 240) + 'ms'); }
+        targets.push(el);
+      });
+    });
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      targets.forEach(function (el) { io.observe(el); });
+    }
+  } catch (err) {
+    Array.prototype.forEach.call(document.querySelectorAll('.rev'), function (el) { el.classList.add('in'); });
+  }
+
+  /* 2. sticky bar shadow once the page moves */
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var ticking = false;
+    var paint = function () {
+      bar.classList.toggle('is-stuck', window.scrollY > 6);
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+    }, { passive: true });
+    paint();
+  }
+
+  /* 3. phone menu */
   var menu = document.getElementById('menu');
   var nav = document.getElementById('nav');
   if (menu && nav) {
@@ -581,20 +689,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
     });
   }
 
+  /* 4. footer year */
   var y = document.getElementById('year');
   if (y) { y.textContent = new Date().getFullYear(); }
-
-  var items = document.querySelectorAll('.rev');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.06 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
 })();
 </script>
 </body>
